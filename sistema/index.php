@@ -1,8 +1,6 @@
 <?php
 include_once(__DIR__ . "/view/include/header.php");
 
-
-
 ?>
 
 

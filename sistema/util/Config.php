@@ -14,4 +14,4 @@ define("DB_PASSWORD", "bancodedados");
 define("AMB_DEV",true);
 
 //Configuração de acesso
-define("BASE_URL","");
+define("BASE_URL","/Dedekk/rpg_ajax-main/");
