@@ -7,8 +7,8 @@ error_reporting(E_ALL);
 //Configurações de servidor
 define("DB_HOST","localhost");
 define("DB_NAME","db_rpg");
-define("DB_USER","root");
-define("DB_PASSWORD", "bancodedados");
+define("DB_USER","");
+define("DB_PASSWORD", "");
 
 //Configurações de ambiente
 define("AMB_DEV",true);

@@ -10,7 +10,7 @@ class Personagem {
     private ?int $mental;
     private ?string $genero;
     private Raca $raca;
-    private Inventario $inventario;
+    private array $inventario;
 
     public function calcVigor(int $bonusPocao = 0){
         return ($this->forca * $this->calcBonus()[0]) + (1  * $bonusPocao);
@@ -174,7 +174,7 @@ class Personagem {
     /**
      * Get the value of inventario
      */
-    public function getInventario(): Inventario
+    public function getInventario(): array
     {
         return $this->inventario;
     }
@@ -182,7 +182,7 @@ class Personagem {
     /**
      * Set the value of inventario
      */
-    public function setInventario(Inventario $inventario): self
+    public function setInventario(array $inventario): self
     {
         $this->inventario = $inventario;
 
