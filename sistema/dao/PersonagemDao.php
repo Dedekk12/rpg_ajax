@@ -7,6 +7,12 @@ error_reporting(E_ALL);
 
 class PersonagemDao
 {
+    private ?PDO $conn;
+
+    public function __construct()
+    {
+        $this->conn = Connection::getConnection(); 
+    }
     public function list()
     {
         try {
@@ -19,7 +25,7 @@ class PersonagemDao
                 ORDER BY  p.nome, nome_raca";
 
             $conn = Connection::getConnection();
-            $stm = $conn->prepare($sql);
+            $stm = $this->conn->prepare($sql);
             $stm->execute();
             $dados = $stm->fetchAll();
             return !empty($this->map($dados)) ? $this->map($dados) : null;
