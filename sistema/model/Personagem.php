@@ -10,10 +10,20 @@ class Personagem {
     private ?int $mental;
     private ?string $genero;
     private Raca $raca;
-    private array $inventario;
+    private Inventario $inventario;
+
+
+    public function getGeneroDesc(){
+        if($this->genero == "M")
+            return "Masculino";
+        elseif($this->genero == "F")
+            return "Feminino";
+        else
+            return "Plasmidiano";
+    }
 
     public function calcVigor(int $bonusPocao = 0){
-        return ($this->forca * $this->calcBonus()[0]) + (1  * $bonusPocao);
+        return abs(($this->forca * $this->calcBonus()[0]) + (1  * $bonusPocao));
     }
 
     public function calcMana(int $bonusPocao = 0){
@@ -30,15 +40,15 @@ class Personagem {
     {
         switch ($this->raca->getCarater()) {
             case 'F':
-                return [$this->raca->calcBonusF(), ($this->raca->calcBonusM()/5) , ($this->raca->calcBonusA()*(-1))];
+                return [$this->raca->calcBonusF(), ($this->raca->calcBonusM()/5) , ($this->raca->calcBonusA()*(0.1))];
                 break;
 
             case 'M':
-                return [($this->raca->calcBonusF()*(-1)), $this->raca->calcBonusM() , ($this->raca->calcBonusA()/5)];
+                return [($this->raca->calcBonusF()*(0.1)), $this->raca->calcBonusM() , ($this->raca->calcBonusA()/5)];
                 break;
 
             case 'A':
-                return [($this->raca->calcBonusF()/5), ($this->raca->calcBonusM()*(-1)) , $this->raca->calcBonusA()];
+                return [($this->raca->calcBonusF()/5), ($this->raca->calcBonusM()*(0.1)) , $this->raca->calcBonusA()];
                 break;
         }
     }
@@ -174,7 +184,7 @@ class Personagem {
     /**
      * Get the value of inventario
      */
-    public function getInventario(): array
+    public function getInventario(): Inventario
     {
         return $this->inventario;
     }
@@ -182,7 +192,7 @@ class Personagem {
     /**
      * Set the value of inventario
      */
-    public function setInventario(array $inventario): self
+    public function setInventario(Inventario $inventario): self
     {
         $this->inventario = $inventario;
 

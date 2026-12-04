@@ -1,0 +1,86 @@
+*{
+    font-family: "MedievalSharp", cursive;
+  font-weight: 400;
+  font-style: normal;
+  color: #ffff;
+}
+
+.navbar{
+    font-family: "Press Start 2P", sans-serif;
+}
+
+a{
+     text-decoration: none;
+}
+
+.bg-home {
+    background-image: url("../assets/irrythill.gif");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* mix-blend-mode: color-dodge; */
+    background-blend-mode: multiply;
+    background-color: grey;
+    min-height: 100vh;
+}
+
+@keyframes animateItem{
+    0%{
+        transform: scale(1);
+        rotate: 1 1 1 360deg;
+    }
+
+    50%{
+        transform: scale(1.1);
+        /* rotate: 1 1 1 360deg; */
+    }
+
+    100%{
+        transform: scale(1);
+        rotate: 1 1 1 -360deg;
+    }
+
+
+}
+
+.itemMenu{
+    animation: animateItem 2s ease-in-out infinite;
+    transition: transform 0.2s ease;
+
+    min-height: 10vh;
+
+    max-height: 50vh;
+
+    margin-bottom: 25px;
+}
+
+ .get-started{
+    font-size: 10vh;
+    color:yellowgreen;
+}
+
+
+
+table{
+    /* border: solid; */
+    /* margin: 30px; */
+    mix-blend-mode:difference;
+
+}
+
+/* tr{
+    border: solid;
+    border-collapse: collapse;
+}
+
+th{
+    border: solid;
+    border-collapse: collapse;
+    padding: 10px;
+}
+
+td{
+    border: solid;
+    border-collapse: collapse;
+    padding: 10px;
+} */
