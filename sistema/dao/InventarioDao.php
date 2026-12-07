@@ -12,18 +12,44 @@ class InventarioDao
     {
         $this->conn = Connection::getConnection();
     }
-    public function insert(Inventario $inventario) {}
+    public function insert(Inventario $inventario) {
+        try{
+        $sql = "INSERT INTO `Inventario` (id_personagem, `id_item`, `quantidade`) 
+                VALUES (:id_personagem, :id_item, :quantidade
+                ON DUPLICATE KEY UPDATE `quantidade` = `quantidade` + :quantidade";
+        $stm = $this->conn->prepare($sql);
+        $stm->bindValue(":id_personagem", $inventario->getIdPersonagem());
+        $stm->bindValue(":id_item",$inventario->getItens()[0]["item"]->getId());
+        $stm->bindValue(":quantidade",$inventario->getItens()[0]["quantidade"]);
+        $stm->execute();
+
+        return "";
+
+        }catch(PDOException $e){
+            $erro = "Erro ao inserir dados no inventario";
+            if (AMB_DEV) {
+                print_r($e);
+            }
+
+            return $erro;
+        }
+
+
+    }
 
     public function listByPersonagem(int $id) {
         try {
-            $sql = "SELECT i.id as i_id,i.nome, inv.quantidade as qtd 
+            $sql = "SELECT inv.id as inv_id, inv.id_personagem as id_personagem ,i.id as i_id,i.nome, inv.quantidade as qtd, i.peso as peso
             FROM `Inventario` inv
             JOIN `Item` i
             ON i.id = inv.id_item
-            WHERE id_personagem = :id";
+            WHERE inv.id_personagem = :id";
             $stm = $this->conn->prepare($sql); 
-            $stm->execute([":id"=>$id]);
+            $stm->bindValue(":id",$id);
+            $stm->execute();
             $dados = $stm->fetchAll();
+
+                
 
             return !empty($this->map($dados)) ? $this->map($dados) : null;
 
@@ -47,7 +73,8 @@ class InventarioDao
 
             $objItem = new Item();
             $objItem->setNome($d["nome"])
-            ->setId($d["i_id"]);
+            ->setId($d["i_id"])
+            ->setPeso($d["peso"]);
             $item["item"] = $objItem;
             $item["quantidade"] = $d["qtd"];
 
@@ -55,7 +82,9 @@ class InventarioDao
         }
 
         $inv = new Inventario();
-        $inv->setItens($items);
+        $inv->setItens($items)
+        ->setId($d["inv_id"])
+        ->setIdPersonagem($d["id_personagem"]);
 
         return $inv;
     }

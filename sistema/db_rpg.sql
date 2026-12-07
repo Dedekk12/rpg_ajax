@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.1.1deb5ubuntu1
+-- version 5.2.1deb3
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Tempo de geração: 27/11/2026 às 11:24
--- Versão do servidor: 10.6.18-MariaDB-0ubuntu0.22.04.1
--- Versão do PHP: 8.1.29
+-- Tempo de geração: 07/12/2026 às 16:38
+-- Versão do servidor: 8.0.46-0ubuntu0.24.04.5
+-- Versão do PHP: 8.3.6
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -28,10 +28,10 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `Arma` (
-  `id` int(11) NOT NULL,
-  `dano` int(11) NOT NULL,
-  `tipoDano` varchar(30) NOT NULL,
-  `bonus` int(11) NOT NULL
+  `id` int NOT NULL,
+  `dano` int NOT NULL,
+  `tipoDano` varchar(30) COLLATE utf8mb4_general_ci NOT NULL,
+  `bonus` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -57,9 +57,9 @@ INSERT INTO `Arma` (`id`, `dano`, `tipoDano`, `bonus`) VALUES
 --
 
 CREATE TABLE `Armadura` (
-  `id` int(11) NOT NULL,
-  `defesa` int(11) NOT NULL,
-  `material` varchar(30) NOT NULL
+  `id` int NOT NULL,
+  `defesa` int NOT NULL,
+  `material` varchar(30) COLLATE utf8mb4_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -85,11 +85,63 @@ INSERT INTO `Armadura` (`id`, `defesa`, `material`) VALUES
 --
 
 CREATE TABLE `Inventario` (
-  `id` int(11) NOT NULL,
-  `id_personagem` int(11) NOT NULL,
-  `id_item` int(11) NOT NULL,
-  `quantidade` int(11) NOT NULL DEFAULT 1 COMMENT 'Utilizar clausula [ ON DUPLICATE UPDATE quantidade = quantidade + value ] quando realizar Insert para indicar quantidade empilhável'
+  `id` int NOT NULL,
+  `id_personagem` int NOT NULL,
+  `id_item` int NOT NULL,
+  `quantidade` int NOT NULL DEFAULT '1' COMMENT 'Utilizar clausula [ ON DUPLICATE UPDATE quantidade = quantidade + value ] quando realizar Insert para indicar quantidade empilhável'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Despejando dados para a tabela `Inventario`
+--
+
+INSERT INTO `Inventario` (`id`, `id_personagem`, `id_item`, `quantidade`) VALUES
+(1, 1, 1, 2),
+(2, 1, 14, 2),
+(3, 1, 21, 6),
+(4, 2, 6, 2),
+(5, 2, 16, 2),
+(6, 3, 3, 2),
+(7, 3, 26, 4),
+(8, 6, 10, 2),
+(9, 6, 23, 8),
+(10, 11, 2, 2),
+(11, 11, 12, 2),
+(12, 11, 25, 2),
+(13, 2, 22, 2),
+(14, 3, 15, 1),
+(15, 4, 4, 1),
+(16, 4, 13, 1),
+(17, 4, 25, 3),
+(18, 5, 8, 1),
+(19, 5, 17, 1),
+(20, 5, 28, 2),
+(21, 6, 11, 1),
+(22, 7, 10, 1),
+(23, 7, 19, 1),
+(24, 7, 24, 3),
+(25, 8, 2, 1),
+(26, 8, 12, 1),
+(27, 8, 23, 3),
+(28, 9, 9, 1),
+(29, 9, 11, 1),
+(30, 9, 29, 2),
+(31, 10, 4, 1),
+(32, 10, 18, 1),
+(33, 10, 29, 2),
+(34, 11, 27, 2),
+(35, 12, 5, 1),
+(36, 12, 13, 1),
+(37, 12, 25, 3),
+(38, 13, 7, 1),
+(39, 13, 12, 1),
+(40, 13, 30, 3),
+(41, 14, 7, 1),
+(42, 14, 13, 1),
+(43, 14, 27, 3),
+(44, 15, 9, 1),
+(45, 15, 20, 1),
+(46, 15, 22, 2);
 
 -- --------------------------------------------------------
 
@@ -98,15 +150,15 @@ CREATE TABLE `Inventario` (
 --
 
 CREATE TABLE `Item` (
-  `id` int(11) NOT NULL,
-  `nome` varchar(30) NOT NULL,
-  `descricao` varchar(60) NOT NULL,
+  `id` int NOT NULL,
+  `nome` varchar(30) COLLATE utf8mb4_general_ci NOT NULL,
+  `descricao` varchar(60) COLLATE utf8mb4_general_ci NOT NULL,
   `peso` float NOT NULL,
   `preco` float NOT NULL,
-  `tipo` varchar(1) NOT NULL DEFAULT 'F',
-  `id_arma` int(11) DEFAULT NULL,
-  `id_armadura` int(11) DEFAULT NULL,
-  `id_pocao` int(11) DEFAULT NULL
+  `tipo` varchar(1) COLLATE utf8mb4_general_ci NOT NULL DEFAULT 'F',
+  `id_arma` int DEFAULT NULL,
+  `id_armadura` int DEFAULT NULL,
+  `id_pocao` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -152,13 +204,13 @@ INSERT INTO `Item` (`id`, `nome`, `descricao`, `peso`, `preco`, `tipo`, `id_arma
 --
 
 CREATE TABLE `Personagem` (
-  `id` int(11) NOT NULL,
-  `nome` varchar(30) NOT NULL,
-  `forca` int(11) NOT NULL,
-  `agilidade` int(11) NOT NULL,
-  `mental` int(11) NOT NULL,
-  `genero` varchar(1) NOT NULL,
-  `id_raca` int(11) NOT NULL
+  `id` int NOT NULL,
+  `nome` varchar(30) COLLATE utf8mb4_general_ci NOT NULL,
+  `forca` int NOT NULL,
+  `agilidade` int NOT NULL,
+  `mental` int NOT NULL,
+  `genero` varchar(1) COLLATE utf8mb4_general_ci NOT NULL,
+  `id_raca` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -189,9 +241,9 @@ INSERT INTO `Personagem` (`id`, `nome`, `forca`, `agilidade`, `mental`, `genero`
 --
 
 CREATE TABLE `Pocao` (
-  `id` int(11) NOT NULL,
-  `efeito` varchar(30) NOT NULL,
-  `bonus` int(11) NOT NULL
+  `id` int NOT NULL,
+  `efeito` varchar(30) COLLATE utf8mb4_general_ci NOT NULL,
+  `bonus` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -217,10 +269,10 @@ INSERT INTO `Pocao` (`id`, `efeito`, `bonus`) VALUES
 --
 
 CREATE TABLE `Raca` (
-  `id` int(11) NOT NULL,
-  `nome` varchar(30) NOT NULL,
-  `carater` varchar(1) NOT NULL,
-  `bonus` int(11) NOT NULL
+  `id` int NOT NULL,
+  `nome` varchar(30) COLLATE utf8mb4_general_ci NOT NULL,
+  `carater` varchar(1) COLLATE utf8mb4_general_ci NOT NULL,
+  `bonus` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -251,10 +303,10 @@ INSERT INTO `Raca` (`id`, `nome`, `carater`, `bonus`) VALUES
 --
 
 CREATE TABLE `Usuario` (
-  `id` int(11) NOT NULL,
-  `login` varchar(8) NOT NULL,
-  `senha` varchar(8) NOT NULL,
-  `id_personagem` int(11) NOT NULL
+  `id` int NOT NULL,
+  `login` varchar(8) COLLATE utf8mb4_general_ci NOT NULL,
+  `senha` varchar(8) COLLATE utf8mb4_general_ci NOT NULL,
+  `id_personagem` int NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
@@ -299,7 +351,8 @@ ALTER TABLE `Armadura`
 --
 ALTER TABLE `Inventario`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `id_personagem` (`id_personagem`,`id_item`);
+  ADD UNIQUE KEY `id_personagem` (`id_personagem`,`id_item`),
+  ADD KEY `Inventario_ibfk_2` (`id_item`);
 
 --
 -- Índices de tabela `Item`
@@ -344,49 +397,49 @@ ALTER TABLE `Usuario`
 -- AUTO_INCREMENT de tabela `Arma`
 --
 ALTER TABLE `Arma`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de tabela `Armadura`
 --
 ALTER TABLE `Armadura`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de tabela `Inventario`
 --
 ALTER TABLE `Inventario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=58;
 
 --
 -- AUTO_INCREMENT de tabela `Item`
 --
 ALTER TABLE `Item`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT de tabela `Personagem`
 --
 ALTER TABLE `Personagem`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT de tabela `Pocao`
 --
 ALTER TABLE `Pocao`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT de tabela `Raca`
 --
 ALTER TABLE `Raca`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT de tabela `Usuario`
 --
 ALTER TABLE `Usuario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- Restrições para tabelas despejadas

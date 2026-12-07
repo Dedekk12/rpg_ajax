@@ -1,6 +1,7 @@
 <?php
 require_once(__DIR__ . "/util/Config.php");
 include_once(__DIR__ . "/view/include/header.php");
+include_once(__DIR__ . "/view/include/menu.php");
 ?>
 
 
@@ -16,8 +17,8 @@ include_once(__DIR__ . "/view/include/header.php");
             </div> -->
         <div class="d-flex flex-column text-center">
             
-            <img src="assets/bag_aesthetic.png" alt="" class="itemMenu">
-            <a href="view/personagem/listar.php" class="get-started ">Iniciar</a>
+            <img src="assets/slime.png" alt="" class="itemMenu">
+            <a href="view/personagem/listar.php"><button class="btn  brn-sm btn-outline-success get-started ">Iniciar</button></a>
         </div>
     </div>
 </main> 

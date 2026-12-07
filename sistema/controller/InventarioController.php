@@ -11,11 +11,11 @@ class InventarioController{
 
     }
     public function inserir(Inventario $inventario){
-        return $this->inventarioDao->inserir($inventario);
+        return $this->inventarioDao->insert($inventario);
     }
 
-    public function listar(){
-        return $this->inventarioDao->listar();
+    public function listarPorPersonagem(int $id){
+        return $this->inventarioDao->listByPersonagem($id);
     }
 
     public function update(Inventario $inventario){
@@ -26,16 +26,4 @@ class InventarioController{
         return $this->inventarioDao->delete($id);
     }
     
-
-    public function getInventarioDao(): InventarioDao
-    {
-        return $this->inventarioDao;
-    }
-
-    public function setInventarioDao(InventarioDao $inventarioDao): self
-    {
-        $this->inventarioDao = $inventarioDao;
-
-        return $this;
-    }
 }

@@ -2,6 +2,7 @@
 
 class Inventario {
     private ?int $id;
+    private ?int $id_personagem;
     private ?array $itens;
 
     public function calcCarga(int $forca) : array{
@@ -10,7 +11,7 @@ class Inventario {
         $cargaMax = $forca * 7.5;
         $pesoAcumulado = 0;
         foreach ($this->itens as $item) {
-            $pesoAcumulado += $item->getPeso();
+            $pesoAcumulado += $item["item"]->getPeso();
         }
 
         $carga["max"] = $cargaMax;
@@ -34,17 +35,17 @@ class Inventario {
     /**
      * Get the value of id
      */
-    public function getId(): ?int
+    public function getIdPersonagem(): ?int
     {
-        return $this->id;
+        return $this->id_personagem;
     }
 
     /**
      * Set the value of id
      */
-    public function setId(?int $id): self
+    public function setIdPersonagem(?int $id): self
     {
-        $this->id = $id;
+        $this->id_personagem = $id;
 
         return $this;
     }
@@ -63,6 +64,24 @@ class Inventario {
     public function setItens(?array $itens): self
     {
         $this->itens = $itens;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of id
+     */
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    /**
+     * Set the value of id
+     */
+    public function setId(?int $id): self
+    {
+        $this->id = $id;
 
         return $this;
     }
