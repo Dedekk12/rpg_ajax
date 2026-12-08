@@ -27,13 +27,13 @@ if(isset($_POST["quantidade"]))
     $invCont = new InventarioController();
     $erros = $invCont->inserir($inv);
 
-    if(empty($erros)) {
-        header("location: listar.php?id=" . $idPerso);
-        exit;
-    }
+    // if(empty($erros)) {
+    //     header("location: listar.php?id=" . $idPerso);
+    //     exit;
+    // }
 
     //print_r($erros);
-    $msgErro = implode("<br>", $erros);
+    // $msgErro = implode("<br>", $erros);
 }
 
 include_once(__DIR__ . "/form.php");

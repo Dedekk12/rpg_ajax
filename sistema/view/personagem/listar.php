@@ -47,7 +47,7 @@ include_once(__DIR__ . "/../include/menu.php");
                             <a href="<?= BASE_URL ?>view/inventario/listar.php?id=<?= $p->getId() ?>&forca=<?= urlencode($p->getForca()) ?>">
                                 <img src="<?= BASE_URL ?>/assets/bag_detalhada.png"
                                     style="height: 5vh; mix-blend-mode: hard-light;"
-                                    alt="">
+                                    alt="">Texto Provisório
                             </a>
                         </button>
                     </td>
