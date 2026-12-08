@@ -43,13 +43,13 @@ include_once(__DIR__ . "/../include/menu.php");
                     <td><?= $p->calcDefesa() ?></td>
                     <td><?= $p->calcMana() ?></td>
                     <td><?= $p->calcVigor() ?></td>
-                    <td><button class="btn btn-outline-light">
-                            <a href="<?= BASE_URL ?>view/inventario/listar.php?id=<?= $p->getId() ?>&forca=<?= urlencode($p->getForca()) ?>">
-                                <img src="<?= BASE_URL ?>/assets/bag_detalhada.png"
+                    <td> <a href="<?= BASE_URL ?>view/inventario/listar.php?id=<?= $p->getId() ?>&forca=<?= urlencode($p->getForca()) ?>">
+                            <button class="btn btn-outline-light">
+                                <img src="<?= BASE_URL ?>/assets/bag_aesthetic.png"
                                     style="height: 5vh; mix-blend-mode: hard-light;"
-                                    alt="">Texto Provisório
-                            </a>
-                        </button>
+                                    alt="">
+                            </button>
+                        </a>
                     </td>
                 </tr>
 

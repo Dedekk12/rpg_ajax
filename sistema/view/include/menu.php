@@ -18,7 +18,7 @@
                         <li>
                             <hr class="dropdown-divider">
                         </li>
-                        <li><a class="dropdown-item" href="#">Itens</a></li>
+                        <li><a class="dropdown-item" href="<?= BASE_URL ?>view/itens/cards.php">Itens</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">

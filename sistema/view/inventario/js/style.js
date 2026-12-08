@@ -8,4 +8,3 @@
   rangeInput.addEventListener('input', function() {
     rangeOutput.textContent = this.value;
   });
-  

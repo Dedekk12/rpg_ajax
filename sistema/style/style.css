@@ -24,6 +24,19 @@ a button{
     color: #ffff !important;
 }
 
+.card
+{
+    background: none;
+    color:#ffff ;
+    border-color: #ffff;
+
+}
+
+.card li{
+    background: none !important;
+    color: #ffff !important;
+}
+
 .bg-home {
     background-image: url("../assets/irrythill.gif");
     background-size: cover;

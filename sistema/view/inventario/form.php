@@ -9,8 +9,8 @@ $idPerso = 0;
 if (isset($_GET["id"])) {
     $idPerso = is_numeric($_GET["id"]) ? $_GET["id"] : 0;
 } else {
-    // header("location: " . BASE_URL . "view/personagem/listar.php");
-    // exit;
+    header("location: " . BASE_URL . "view/personagem/listar.php");
+    exit;
 }
 ?>
 
@@ -31,9 +31,8 @@ if (isset($_GET["id"])) {
 
 
             <div class="mt-3">
-                <label for="selTipo" class="form-label">Tipo :</label>
-                <select name="tipo" class="form-select" onchange="listarItemAsync()" id="selTipo">
-                    <option style="color: black;" selected>---SELECIONE UM TIPO---</option>
+                <select name="tipo" class="form-select" onchange="listarItemAsync()">
+                    <option style="color: black;" selected>---Selecione Tipo---</option>
                     <option style="color: black;" value="A">Arma</option>
                     <option style="color: black;" value="D">Armadura</option>
                     <option style="color: black;" value="P">Poção</option>
@@ -42,10 +41,10 @@ if (isset($_GET["id"])) {
 
 
             <div>
-                <label for="selItem" class="form-label">Item :</label>
-                <select id="selItem" name="item" class="form-select"
+                <label for="selTipo" class="form-label">Item :</label>
+                <select id="selTipo" name="item" class="form-control"
                     idSelecionada="<?= ($inv && $inv->getItens()[0]["item"]) ? $inv->getItens()[0]["item"]->getId() : 0 ?>">
-                    <option value="">---SELECIONE UM ITEM---</option>
+
                 </select>
             </div>
 
@@ -66,7 +65,6 @@ if (isset($_GET["id"])) {
 
 
 <script src="<?= BASE_URL ?>view/inventario/js/style.js"></script>
-<script src="<?= BASE_URL ?>view/inventario/js/inventario.js"></script>
 <?php
 include_once(__DIR__ . "/../include/footer.php");
 ?>

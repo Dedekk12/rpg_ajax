@@ -9,7 +9,9 @@ class ItemController{
     {
         $this->itemDao = new ItemDao();
     }
-    public function listarPorTipo($tipo){
-        return $this->itemDao->listarPorTipo($tipo);
+
+    public function listarPorTipo(string $tipo= 'P')
+    {
+        return $this->itemDao->listByType($tipo);
     }
 }

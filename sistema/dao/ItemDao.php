@@ -5,7 +5,7 @@ require_once(__DIR__ . "/../model/Armadura.php");
 require_once(__DIR__ . "/../model/Pocao.php");
 class ItemDao
 {
-    public function list(string $tipo = 'P')
+    public function listByType(string $tipo = 'P')
     {
         try {
             switch ($tipo) {
@@ -43,32 +43,6 @@ class ItemDao
 
             return $erro;
         }
-    }
-    public function listarPorTipo(string $tipo){
-        $sql = "";
-        switch($tipo){
-            case "A":
-                //arma
-                $sql = "SELECT i.*, a.dano as arma_dano, a.tipoDano as arma_tipo_dano, a.bonus as arma_bonus
-                        FROM item i
-                        JOIN arma a on (a.id = i.id_arma)";
-                break;
-            case "P":
-                $sql = "SELECT i.*, p.efeito as pocao_efeito, p.bonus as pocao_bonus
-                        FROM item i
-                        JOIN pocao p on (p.id = i.id_pocao)";
-                break;
-            case "D":
-                $sql = "SELECT i.*,  d.defesa as armadura_defesa, d.material as armadura_material
-                        FROM item i
-                        JOIN armadura d on (d.id = i.id_armadura)";
-        }
-
-        $conn = Connection::getConnection();
-        $stmt = $conn->prepare($sql);
-        $stmt->execute();
-        $result = $stmt->fetchAll();
-        return $result;
     }
     private function map(array $dados)
     {
