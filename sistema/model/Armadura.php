@@ -6,7 +6,10 @@ class Armadura extends Item
     private ?int $defesa;
     private ?string $material;
 
-    
+    public function jsonSerialize(): array{
+        return parent::jsonSerialize() + ["defesa" => $this->defesa,
+                                        "material" => $this->material];
+    }
 
     /**
      * Get the value of defesa

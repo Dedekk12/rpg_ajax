@@ -1,6 +1,6 @@
 <?php
 
-class Item
+class Item implements JsonSerializable
 {
     private ?int $id;
     private ?string $nome;
@@ -8,6 +8,18 @@ class Item
     private ?float $preco;
     private ?string $descricao;
     private ?string $tipo;
+
+
+    public function jsonSerialize(): array{
+        return [
+            "id" => $this->id,
+            "nome" => $this->nome,
+            "peso" => $this->peso,
+            "preco" => $this->preco,
+            "descricao" => $this->descricao,
+            "tipo" => $this->tipo
+        ];
+    }
 
     /**
      * Get the value of id

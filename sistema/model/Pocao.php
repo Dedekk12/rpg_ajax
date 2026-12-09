@@ -6,7 +6,10 @@ class Pocao extends Item
     private ?string $efeito;
     private ?int $bonus;
 
-    
+    public function jsonSerialize(): array{
+        return parent::jsonSerialize() + ["efeito" => $this->efeito,
+                                        "bonus" => $this->bonus];
+    }
 
     /**
      * Get the value of efeito

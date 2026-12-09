@@ -10,11 +10,11 @@ function listarItemAsync() {
     //Recebe o tipo do item selecionado
     const selTipo = document.querySelector("#selTipo");
     const tipo = selTipo.value;
-    // console.log(tipo);
+    console.log(tipo);
     //Recuperar o ID previamente selecionado - a implementar
     //Realiza a requisição AJAX - Forma assíncrona
     const url = urlBase + "api/listar_itens.php?tipo=" + tipo;
-    // console.log(url);
+    console.log(url);
     var xhttp = new XMLHttpRequest;
     xhttp.open("GET", url);
     //Função callback - será chamada quando chegar a resposta do servidor
@@ -29,6 +29,36 @@ function listarItemAsync() {
     
    xhttp.send();
 
+}
+
+function inserirItemAsync(){
+    //obter id personagem
+    const idPerso = document.getElementsByName("personagem")[0].value;
+    console.log("Personagem: " + idPerso.value);
+    //obter dados do item (item + quantidade)
+    const qtd = document.getElementsByName("quantidade")[0].value;
+    const idItem = selItem.value;
+    // console.log("Item QUantidade: " + qtd);
+    // console.log("ID Item: " + selItem.value);
+    //fazer a insercao
+
+    const dados = new FormData();
+    dados.append("idPerso", idPerso);
+    dados.append("qtd", qtd);
+    dados.append("idItem", idItem);
+    const url = urlBase + "api/salvar_itens.php";
+
+    const xhttp = new XMLHttpRequest;
+    xhttp.open("POST", url);
+
+    xhttp.onload = function(){
+        var resposta = xhttp.responseText;
+        console.log(resposta);
+
+        window.location = "listar.php";
+    }
+
+    xhttp.send(dados)
 }
 
 function criarOption(id, descricao, idSelecionada=-1) {

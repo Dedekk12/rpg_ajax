@@ -18,12 +18,16 @@ class InventarioController{
         return $this->inventarioDao->listByPersonagem($id);
     }
 
+    public function listarPorPersonagemItem(int $id, int $idItem){
+        return $this->inventarioDao->listByPersonagemItem($id, $idItem);
+    }
+
     public function update(Inventario $inventario){
         return $this->inventarioDao->update($inventario);
     }
 
-    public function delete(int $id){
-        return $this->inventarioDao->delete($id);
+    public function delete(int $idPerso, int $idItem){
+        return $this->inventarioDao->delete($idPerso, $idItem);
     }
     
 }

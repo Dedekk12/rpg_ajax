@@ -5,7 +5,11 @@ class Arma extends Item{
     private ?string $tipoDano;
     private ?int $bonus; 
     
-
+    public function jsonSerialize(): array{
+        return parent::jsonSerialize() + ["dano" => $this->dano,
+                                        "tipoDano" => $this->tipoDano,
+                                        "bonus" => $this->bonus];
+    }
 
     /**
      * Get the value of dano

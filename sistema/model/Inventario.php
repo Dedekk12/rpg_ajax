@@ -5,13 +5,14 @@ class Inventario {
     private ?int $id_personagem;
     private ?array $itens;
 
+
     public function calcCarga(int $forca) : array{
         $carga = [];
 
         $cargaMax = $forca * 7.5;
         $pesoAcumulado = 0;
         foreach ($this->itens as $item) {
-            $pesoAcumulado += $item["item"]->getPeso();
+            $pesoAcumulado += $item["item"]->getPeso() * $item["quantidade"];
         }
 
         $carga["max"] = $cargaMax;

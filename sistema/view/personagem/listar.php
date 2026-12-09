@@ -44,7 +44,7 @@ include_once(__DIR__ . "/../include/menu.php");
                     <td><?= $p->calcMana() ?></td>
                     <td><?= $p->calcVigor() ?></td>
                     <td> <a href="<?= BASE_URL ?>view/inventario/listar.php?id=<?= $p->getId() ?>&forca=<?= urlencode($p->getForca()) ?>">
-                            <button class="btn btn-outline-light">
+                            <button class="btn btn-light">
                                 <img src="<?= BASE_URL ?>/assets/bag_aesthetic.png"
                                     style="height: 5vh; mix-blend-mode: hard-light;"
                                     alt="">

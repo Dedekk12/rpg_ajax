@@ -15,6 +15,4 @@
 </head>
 
 <body class="bg-home d-flex flex-column min-vh-100">
-
-
-
+    <audio id="tema" src="<?= BASE_URL ?>assets/Secunda.mp3" loop></audio>

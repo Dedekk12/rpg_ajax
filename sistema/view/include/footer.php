@@ -10,6 +10,7 @@
 </body>
 
 <script src="<?= BASE_URL ?>style/bootstrap.bundle.js"></script>
+<script src="<?= BASE_URL ?>scripts/audio.js"></script>
 
 
 </html>

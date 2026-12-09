@@ -6,6 +6,7 @@
 }
 
 .navbar {
+    
     font-family: "Press Start 2P", sans-serif;
 
     border-bottom: solid 0.5px;
@@ -52,17 +53,17 @@ a button{
 
 @keyframes animateItem {
     0% {
-        transform: scale(1);
+        /* transform: scale(1); */
         rotate: 1 1 1 360deg;
     }
 
     50% {
-        transform: scale(1.1);
+        /* transform: scale(1.1); */
         /* rotate: 1 1 1 360deg; */
     }
 
     100% {
-        transform: scale(1);
+        /* transform: scale(1); */
         rotate: 1 1 1 -360deg;
     }
 

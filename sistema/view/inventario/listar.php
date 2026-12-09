@@ -19,9 +19,13 @@ if (isset($_GET["id"])) {
 
     $inv = $invController->listarPorPersonagem($id);
 
-    $carga = $inv->calcCarga($forca);
+    if(!empty($inv)){
+        $carga = $inv->calcCarga($forca);
 
-    $items = $inv->getItens();
+        $items = $inv->getItens();
+    }
+
+    
 } else {
     header("Location: " . BASE_URL . "index.php");
     exit;
@@ -39,7 +43,8 @@ include_once(__DIR__ . "/../include/menu.php");
             <td>ID</td>
             <td>Item</td>
             <td>Quantidade</td>
-            <td>Carga : <?= $carga["ocupada"] . "/" . $carga["max"] . "(" . $carga["estado"] . ")" ?></td>
+            <td>Carga : <?= ($carga["ocupada"] ?? 0) . "/" . ($carga["max"] ?? 0) . "(" . ($carga["estado"] ?? 0) . ")" ?></td>
+            <td></td>
         </tr>
         </thead>
 
@@ -50,6 +55,7 @@ include_once(__DIR__ . "/../include/menu.php");
                     <td><?= $i["item"]->getNome() ?></td>
                     <td><?= $i["quantidade"] ?></td>
                     <td><?= $i["item"]->getPeso() ?></td>
+                    <td><a href="excluir.php?idItem=<?= $i["item"]->getId() ?>&idPerso=<?= $id ?>" onclick="return confirm('Confirma a exclusão do item?')">Excluir</a></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

@@ -10,20 +10,20 @@ class ItemDao
         try {
             switch ($tipo) {
                 case 'A':
-                    $sql = "SELECT i.nome, i.descricao, i.peso, i.preco,i.tipo,
+                    $sql = "SELECT i.id, i.nome, i.descricao, i.peso, i.preco,i.tipo,
                             a.dano, a.tipoDano , a.bonus as bonus_arma
                             FROM `Item` i
                             JOIN `Arma` a ON i.id_arma = a.id";
                     break;
 
                 case 'D':
-                    $sql = "SELECT i.nome, i.descricao, i.peso, i.preco,i.tipo,
+                    $sql = "SELECT i.id, i.nome, i.descricao, i.peso, i.preco,i.tipo,
                             d.defesa, d.material
                             FROM `Item` i
                             JOIN `Armadura` d ON i.id_armadura = d.id";
                     break;
                 default:
-                    $sql = "SELECT i.nome, i.descricao, i.peso, i.preco,i.tipo,
+                    $sql = "SELECT i.id, i.nome, i.descricao, i.peso, i.preco,i.tipo,
                             p.efeito, p.bonus as bonus_pocao
                             FROM `Item` i
                             JOIN `Pocao` p ON i.id_pocao = p.id";
@@ -53,7 +53,7 @@ class ItemDao
                     $item = new Arma();
                     $item->setDano($d["dano"])
                         ->setTipoDano($d["tipoDano"])
-                        ->setBonus($d["bonus"]);
+                        ->setBonus($d["bonus_arma"]);
                     break;
 
                 case 'D':
@@ -74,8 +74,8 @@ class ItemDao
                 ->setDescricao($d['descricao'])
                 ->setPeso($d['peso'])
                 ->setPreco($d['preco'])
-                ->setTipo($d['tipo']);
-
+                ->setTipo($d['tipo'])
+                ->setId($d["id"]);
             $items[] = $item;
         }
 
