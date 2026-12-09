@@ -32,6 +32,7 @@ function listarItemAsync() {
 }
 
 function inserirItemAsync(){
+    
     //obter id personagem
     const idPerso = document.getElementsByName("personagem")[0].value;
     console.log("Personagem: " + idPerso.value);
@@ -57,6 +58,7 @@ function inserirItemAsync(){
         console.log(resposta);
 
         if(resposta != "") {
+            // divMsgErro.innerText = "";
             divMsgErro.innerHTML = resposta;
             divMsgErro.style.display = "block";
         } else

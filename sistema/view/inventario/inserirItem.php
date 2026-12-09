@@ -16,22 +16,23 @@ if (isset($_GET["id"])) {
 if(isset($_POST["quantidade"]))
 {
     $qtd = is_numeric($_POST["quantidade"]) ? $_POST["quantidade"] : null;
-    $idPerso = is_numeric($_POST["personagem"]) ? $_POST["personagem"] : 0; 
+    $idPerso = is_numeric($_POST["personagem"]) ? $_POST["personagem"] : null; 
     $idItem = is_numeric($_POST["item"]) ? $_POST["item"] : null;
     $forca = is_numeric($_POST["forca"]) ? $_POST["forca"] : null;
+
 
     //criar obj inventario
     $inv = new Inventario();
     $inv->setIdPersonagem($idPerso);
 
-    if ($idItem) {
+    
         $objItem = new Item();
         $objItem->setId($idItem);
         $item = ["item" => $objItem, "quantidade" =>$qtd];
         $inv->setItens([$item]);
-    }        
+    
 
-    print_r($inv);
+    // print_r($inv);
 
     $invCont = new InventarioController();
     $erros = $invCont->inserir($inv);
@@ -41,7 +42,7 @@ if(isset($_POST["quantidade"]))
         exit;
     }
 
-    //print_r($erros);
+    // print_r($erros);
     $msgErro = implode("<br>", $erros);
 }
 

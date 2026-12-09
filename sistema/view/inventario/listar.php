@@ -19,7 +19,7 @@ if (isset($_GET["id"])) {
     print $id;
     print $forca;
 
-
+    
     $inv = $invController->listarPorPersonagem($id);
 
     if(!empty($inv)){
@@ -58,7 +58,7 @@ include_once(__DIR__ . "/../include/menu.php");
                     <td><?= $i["item"]->getNome() ?></td>
                     <td><?= $i["quantidade"] ?></td>
                     <td><?= $i["item"]->getPeso() * $i["quantidade"]?></td>
-                    <td><a href="excluir.php?idItem=<?= $i["item"]->getId() ?>&idPerso=<?= $id ?>" onclick="return confirm('Confirma a exclusão do item?')">Excluir</a></td>
+                    <td><a href="excluir.php?idItem=<?= $i["item"]->getId() ?>&idPerso=<?= $id ?>&forca=<?= $forca ?>" onclick="return confirm('Confirma a exclusão do item?')">Excluir</a></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

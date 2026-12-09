@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.body.addEventListener("click", () => {
         audio.muted = false;
-        audio.volume = 0.25;
+        audio.volume = 1;
         audio.play();
     })
     

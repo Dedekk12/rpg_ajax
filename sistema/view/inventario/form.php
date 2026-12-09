@@ -7,7 +7,7 @@ include_once(__DIR__ . "/../include/menu.php");
 
 <span id="confUrlBase" data-url-base="<?= BASE_URL ?>"></span>
 
-<h2><?= !$inv || $inv->getId() <= 0 ? 'Adicionar ' : 'Alterar' ?> Item</h2>
+<h2>Inserir Item</h2>
 
 <div class="row mb-3">
     <div class="col-6 ps-5">
@@ -46,19 +46,25 @@ include_once(__DIR__ . "/../include/menu.php");
             <input type="hidden" name="personagem"
                 value="<?= $idPerso; ?>">
 
-            <input type="hidden" name="id"
-                value="<?php echo ($inv ? $inv->getId() : 0); ?>">
+
 
             <button type="submit" class="btn btn-success mt-3">Gravar</button>
             <button type="button" class="btn btn-secondary mt-3" onclick="inserirItemAsync()">Gravar Ajax</button>
 
-            
+
         </form>
     </div>
 
-    <div id="divMsgErro" class="alert alert-danger" style="display: none;">
+    <div class="col-6">
+        <?php if ($msgErro): ?>
+                <div class="alert alert-danger">
+                    <?php echo $msgErro; ?>
+                </div>
+            <?php endif; ?>
+        <div id="divMsgErro" class="alert alert-danger" style="display: none;">
             
         </div>
+    </div>
 </div>
 
 
