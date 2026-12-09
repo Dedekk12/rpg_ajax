@@ -88,10 +88,10 @@ class InventarioDao
     }
 
     public function update($inventario) {}
-    public function delete($idPerso, $idItem)
+    public function delete(int $idPerso, int $idItem)
     {
         try {
-            $sql = "DELETE FROM inventario
+            $sql = "DELETE FROM `Inventario`
                     WHERE id_personagem = :idPerso
                     AND id_item = :idItem";
             $stmt = $this->conn->prepare($sql);
@@ -99,10 +99,12 @@ class InventarioDao
             $stmt->bindValue(":idItem", $idItem);
             return $stmt->execute();
         } catch (PDOException $e) {
+            $erro = "Erro ao deletar item de inventario!!";
             if (AMB_DEV)
-                return $e;
-            else
-                return "Erro ao deletar";
+                $erro .= "<br>" . $e ->getMessage();
+
+            return $erro;
+            
         }
     }
 

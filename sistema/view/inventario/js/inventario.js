@@ -37,6 +37,7 @@ function inserirItemAsync(){
     console.log("Personagem: " + idPerso.value);
     //obter dados do item (item + quantidade)
     const qtd = document.getElementsByName("quantidade")[0].value;
+    const forca = document.getElementsByName("forca")[0].value;
     const idItem = selItem.value;
     // console.log("Item QUantidade: " + qtd);
     // console.log("ID Item: " + selItem.value);
@@ -55,7 +56,7 @@ function inserirItemAsync(){
         var resposta = xhttp.responseText;
         console.log(resposta);
 
-        window.location = "listar.php";
+        window.location = urlBase + "view/inventario/listar.php?id=" + idPerso + "&forca=" + forca;
     }
 
     xhttp.send(dados)

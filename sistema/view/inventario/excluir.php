@@ -8,5 +8,5 @@ $invController = new InventarioController();
 
 print_r($itemPerso = $invController->listarPorPersonagemItem($idPerso, $idItem));
 
-$invController->delete($idPerso, $itemPerso->getitens()[0]["item"]->getId());
-header("location:listar.php");
+print_r($invController->delete($idPerso, $itemPerso->getitens()[0]["item"]->getId()));
+//header("location:listar.php");

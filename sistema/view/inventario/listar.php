@@ -27,7 +27,7 @@ if (isset($_GET["id"])) {
 
     
 } else {
-    header("Location: " . BASE_URL . "index.php");
+    header("Location: " . BASE_URL . "/view/personagem/listar.php");
     exit;
 }
 
@@ -54,7 +54,7 @@ include_once(__DIR__ . "/../include/menu.php");
                     <td><?= $i["item"]->getId() ?></td>
                     <td><?= $i["item"]->getNome() ?></td>
                     <td><?= $i["quantidade"] ?></td>
-                    <td><?= $i["item"]->getPeso() ?></td>
+                    <td><?= $i["item"]->getPeso() * $i["quantidade"]?></td>
                     <td><a href="excluir.php?idItem=<?= $i["item"]->getId() ?>&idPerso=<?= $id ?>" onclick="return confirm('Confirma a exclusão do item?')">Excluir</a></td>
                 </tr>
             <?php endforeach; ?>
@@ -62,7 +62,7 @@ include_once(__DIR__ . "/../include/menu.php");
     </table>
 
         <a href="<?= BASE_URL ?>view/personagem/listar.php"><button class="btn btn-outline-secondary">Voltar</button></a>
-        <a href="<?= BASE_URL ?>view/inventario/inserirItem.php?id=<?= $id ?>" ><button class="btn btn-outline-success">Adicionar Item</button></a>
+        <a href="<?= BASE_URL ?>view/inventario/inserirItem.php?id=<?= ($id > 0 ) ?? $id ?>&forca=<?= ($forca > 0) ?? $forca ?>" ><button class="btn btn-outline-success">Adicionar Item</button></a>
 
 
 </div>

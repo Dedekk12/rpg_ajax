@@ -4,14 +4,6 @@ include_once(__DIR__ . "/../include/header.php");
 include_once(__DIR__ . "/../include/menu.php");
 
 
-$idPerso = 0;
-
-if (isset($_GET["id"])) {
-    $idPerso = is_numeric($_GET["id"]) ? $_GET["id"] : 0;
-} else {
-    // header("location: " . BASE_URL . "view/personagem/listar.php");
-    // exit;
-}
 ?>
 
 <span id="confUrlBase" data-url-base="<?= BASE_URL ?>"></span>
@@ -52,6 +44,9 @@ if (isset($_GET["id"])) {
 
             <input type="hidden" name="personagem"
                 value="<?= $idPerso; ?>">
+
+            <input type="hidden" name="forca"
+                value="<?= $forca; ?>">
 
             <input type="hidden" name="id"
                 value="<?php echo ($inv ? $inv->getId() : 0); ?>">

@@ -5,12 +5,23 @@ require_once (__DIR__ . "/../../controller/InventarioController.php");
 
 $msgErro = null;
 $inv = null;
+$idPerso =0;
+
+if (isset($_GET["id"])) {
+    $idPerso = is_numeric($_GET["id"]) ? $_GET["id"] : null;
+    $forca = is_numeric($_GET["forca"]) ? $_GET["forca"] : null;
+    
+} else {
+    // header("location: " . BASE_URL . "view/personagem/listar.php");
+    // exit;
+}
 
 if(isset($_POST["quantidade"]))
 {
     $qtd = is_numeric($_POST["quantidade"]) ? $_POST["quantidade"] : null;
     $idPerso = is_numeric($_POST["personagem"]) ? $_POST["personagem"] : 0; 
-    $idItem = is_numeric($_POST["item"]) ? $_POST["item"] : 0;
+    $idItem = is_numeric($_POST["item"]) ? $_POST["item"] : null;
+    $forca = is_numeric($_POST["forca"]) ? $_POST["forca"] : null;
 
     //criar obj inventario
     $inv = new Inventario();
@@ -28,7 +39,7 @@ if(isset($_POST["quantidade"]))
     $erros = $invCont->inserir($inv);
 
     if(empty($erros)) {
-        header("location: listar.php?id=" . $idPerso);
+        header("location: " . BASE_URL . "/view/inventario/listar.php?id=" . $idPerso . "&forca" . $forca);
         exit;
     }
 
