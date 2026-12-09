@@ -24,13 +24,13 @@ class InventarioDao
             $stm->bindValue(":quantidade", $inventario->getItens()[0]["quantidade"]);
             $stm->execute();
 
-            return "";
+            return null;
         } catch (PDOException $e) {
             $erro = "Erro ao inserir dados no inventario";
             if (AMB_DEV) {
-                print_r($e);
+                $erro .= "<br>" . $e->getMessage();
             }
-
+    
             return $erro;
         }
     }

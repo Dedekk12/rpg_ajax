@@ -7,10 +7,14 @@ require_once(__DIR__ . "/../model/Item.php");
 // print_r($_POST);
 // print "</pre>";
 
-$idPerso = $_POST["idPerso"];
-$qtd = $_POST["qtd"];
-$idItem = $_POST["idItem"];
+$idPerso = (is_numeric($_POST["idPerso"]) && ($_POST["idPerso"] > 0)) ? $_POST["idPerso"] : NULL;
 
+// print "IDPERSO =  $idPerso";
+
+$qtd = (is_numeric($_POST["qtd"]) && $_POST["qtd"] > 0) ? $_POST["qtd"] : 0;
+// print "qtd = $qtd";
+$idItem = (is_numeric($_POST["idItem"]) && ($_POST["idItem"] > 0)) ? $_POST["idItem"] : 0;
+// print "iditem = $idItem";
 $inventario = new Inventario();
 $inventario->setIdPersonagem($idPerso);
 
@@ -28,4 +32,10 @@ $inventario->setItens($itemMatriz);
 
 $inventarioController = new InventarioController();
 
-$inventarioController->inserir($inventario);
+// print_r($inventario);
+
+$erros = $inventarioController->inserir($inventario);
+
+$msgErro = implode("<br>", $erros);
+
+print $msgErro;

@@ -8,10 +8,10 @@ error_reporting(E_ALL);
 define("DB_HOST","localhost:3306");
 define("DB_NAME","db_rpg");
 define("DB_USER","root");
-define("DB_PASSWORD", "bancodedados");
+define("DB_PASSWORD", "");
 
 //Configurações de ambiente
 define("AMB_DEV",true);
 
 //Configuração de acesso
-define("BASE_URL","/Dedekk/langParaWeb/atividades_av/4Bimestre/rpg_ajax-main/sistema/");
+define("BASE_URL","/scripts/rpg_ajax_v21/rpg_ajax-main/sistema/");

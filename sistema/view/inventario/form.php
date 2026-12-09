@@ -3,7 +3,6 @@ require_once(__DIR__ . "/../../util/Config.php");
 include_once(__DIR__ . "/../include/header.php");
 include_once(__DIR__ . "/../include/menu.php");
 
-
 ?>
 
 <span id="confUrlBase" data-url-base="<?= BASE_URL ?>"></span>
@@ -41,12 +40,11 @@ include_once(__DIR__ . "/../include/menu.php");
                 </select>
             </div>
 
+            <input type="hidden" name="forca"
+                value="<?= $forca; ?>">
 
             <input type="hidden" name="personagem"
                 value="<?= $idPerso; ?>">
-
-            <input type="hidden" name="forca"
-                value="<?= $forca; ?>">
 
             <input type="hidden" name="id"
                 value="<?php echo ($inv ? $inv->getId() : 0); ?>">
@@ -54,9 +52,13 @@ include_once(__DIR__ . "/../include/menu.php");
             <button type="submit" class="btn btn-success mt-3">Gravar</button>
             <button type="button" class="btn btn-secondary mt-3" onclick="inserirItemAsync()">Gravar Ajax</button>
 
-
+            
         </form>
     </div>
+
+    <div id="divMsgErro" class="alert alert-danger" style="display: none;">
+            
+        </div>
 </div>
 
 

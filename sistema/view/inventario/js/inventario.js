@@ -56,7 +56,11 @@ function inserirItemAsync(){
         var resposta = xhttp.responseText;
         console.log(resposta);
 
-        window.location = urlBase + "view/inventario/listar.php?id=" + idPerso + "&forca=" + forca;
+        if(resposta != "") {
+            divMsgErro.innerHTML = resposta;
+            divMsgErro.style.display = "block";
+        } else
+            window.location = urlBase + "view/inventario/listar.php?id=" + idPerso + "&forca=" + forca;
     }
 
     xhttp.send(dados)

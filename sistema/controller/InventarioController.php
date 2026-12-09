@@ -2,6 +2,7 @@
 
 require_once(__DIR__ . "/../dao/InventarioDao.php");
 require_once(__DIR__ . "/../model/Inventario.php");
+require_once(__DIR__ . "/../service/InventarioService.php");
 class InventarioController{
     private InventarioDao $inventarioDao;
 
@@ -11,7 +12,14 @@ class InventarioController{
 
     }
     public function inserir(Inventario $inventario){
-        return $this->inventarioDao->insert($inventario);
+        $erros = InventarioService::validar($inventario);
+        if(!empty($erros))
+            return $erros;
+        $erroBanco = $this->inventarioDao->insert($inventario);
+        if($erroBanco)
+            return $erroBanco;
+
+        return array();
     }
 
     public function listarPorPersonagem(int $id){
