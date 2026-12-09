@@ -11,9 +11,6 @@ if (isset($_GET["id"])) {
     $idPerso = is_numeric($_GET["id"]) ? $_GET["id"] : null;
     $forca = is_numeric($_GET["forca"]) ? $_GET["forca"] : null;
     
-} else {
-    // header("location: " . BASE_URL . "view/personagem/listar.php");
-    // exit;
 }
 
 if(isset($_POST["quantidade"]))
@@ -34,12 +31,13 @@ if(isset($_POST["quantidade"]))
         $inv->setItens([$item]);
     }        
 
-        
+    print_r($inv);
+
     $invCont = new InventarioController();
     $erros = $invCont->inserir($inv);
 
     if(empty($erros)) {
-        header("location: " . BASE_URL . "/view/inventario/listar.php?id=" . $idPerso . "&forca" . $forca);
+        header("location: " . BASE_URL . "/view/inventario/listar.php?id=" . $idPerso . "&forca=" . $forca);
         exit;
     }
 

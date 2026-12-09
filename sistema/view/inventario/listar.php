@@ -16,6 +16,9 @@ if (isset($_GET["id"])) {
     $id = $_GET["id"];
     $forca = $_GET["forca"];
 
+    print $id;
+    print $forca;
+
 
     $inv = $invController->listarPorPersonagem($id);
 
@@ -62,7 +65,7 @@ include_once(__DIR__ . "/../include/menu.php");
     </table>
 
         <a href="<?= BASE_URL ?>view/personagem/listar.php"><button class="btn btn-outline-secondary">Voltar</button></a>
-        <a href="<?= BASE_URL ?>view/inventario/inserirItem.php?id=<?= ($id > 0 ) ?? $id ?>&forca=<?= ($forca > 0) ?? $forca ?>" ><button class="btn btn-outline-success">Adicionar Item</button></a>
+        <a href="<?= BASE_URL ?>view/inventario/inserirItem.php?id=<?= $id ?? 0 ?>&forca=<?= $forca ?? 0 ?>" ><button class="btn btn-outline-success">Adicionar Item</button></a>
 
 
 </div>
